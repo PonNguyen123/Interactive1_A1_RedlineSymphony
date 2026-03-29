@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redline Symphony — CSS Only</title>
+  <meta name="description" content="A CSS-only Initial D-inspired interactive poetry experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <input class="state" type="radio" name="theme" id="theme-night" checked>
+  <input class="state" type="radio" name="theme" id="theme-day">
+
+  <input class="state" type="radio" name="car" id="car-ae86" checked>
+  <input class="state" type="radio" name="car" id="car-rx7">
+  <input class="state" type="radio" name="car" id="car-r34">
+
+  <input class="state" type="radio" name="gear" id="gear-off" checked>
+  <input class="state" type="radio" name="gear" id="gear-n">
+  <input class="state" type="radio" name="gear" id="gear-1">
+  <input class="state" type="radio" name="gear" id="gear-2">
+  <input class="state" type="radio" name="gear" id="gear-3">
+  <input class="state" type="radio" name="gear" id="gear-4">
+  <input class="state" type="radio" name="gear" id="gear-5">
+  <input class="state" type="radio" name="gear" id="gear-6">
+
+  <input class="state" type="radio" name="lane" id="lane-center" checked>
+  <input class="state" type="radio" name="lane" id="lane-left">
+  <input class="state" type="radio" name="lane" id="lane-right">
+
+  <input class="state" type="radio" name="speed" id="speed-cruise" checked>
+  <input class="state" type="radio" name="speed" id="speed-boost">
+  <input class="state" type="radio" name="speed" id="speed-brake">
+
+  <input class="state" type="checkbox" id="challenge-rival">
+  <input class="state" type="checkbox" id="challenge-traffic">
+  <input class="state" type="checkbox" id="challenge-tunnel">
+  <input class="state" type="radio" name="pedal-state" id="pedal-idle" checked>
+  <input class="state" type="radio" name="pedal-state" id="pedal-redline">
+  <input class="state" type="checkbox" id="final-lights">
+  <input class="state" type="checkbox" id="final-stars">
+  <input class="state" type="checkbox" id="final-seal">
+
+  <div class="app">
+    <div class="noise"></div>
+    <div class="scanlines"></div>
+    <div class="theme-glow"></div>
+
+    <header class="floating-hud">
+      <div class="hud-left">
+        <span class="hud-chip">REDLINE SYMPHONY</span>
+        <span class="hud-chip hud-car">
+          <span class="only-ae86">TOYOTA AE86 TRUENO</span>
+          <span class="only-rx7">MAZDA RX-7 FD3S</span>
+          <span class="only-r34">NISSAN SKYLINE GT-R R34</span>
+        </span>
+      </div>
+      <div class="hud-right">
+        <span class="hud-chip">
+          <span class="night-only">MIDNIGHT CIRCUIT</span>
+          <span class="day-only">MORNING TOUGE</span>
+        </span>
+        <span class="hud-chip hud-speed">
+          <span class="speed-cruise-only">CRUISE</span>
+          <span class="speed-boost-only">BOOST</span>
+          <span class="speed-brake-only">BRAKE</span>
+        </span>
+      </div>
+    </header>
+
+    <main>
+      <section id="section1" class="panel hero-panel">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">ARCADE POETRY EXPERIENCE / HTML + CSS ONLY</p>
+            <h1 class="title">Redline <span>Symphony</span></h1>
+            <p class="lede">
+              Choose your machine, switch the time of day, and enter a Japanese street-racing poem built as a playable CSS experience.
+            </p>
+
+            <div class="mode-select" aria-label="Theme mode toggle">
+              <label class="mode-btn" for="theme-night">Night</label>
+              <label class="mode-btn" for="theme-day">Day</label>
+            </div>
+
+            <div class="status-box">
+              <div class="status-line">
+                <span class="label">Route</span>
+                <span class="night-only">Neon expressway under black sky.</span>
+                <span class="day-only">Touge climb under pale morning light.</span>
+              </div>
+              <div class="status-line">
+                <span class="label">Machine</span>
+                <span class="only-ae86">Lightweight, sharp, iconic mountain soul.</span>
+                <span class="only-rx7">Rotary scream wrapped in purple neon.</span>
+                <span class="only-r34">Turbo thunder built for the fast lane.</span>
+              </div>
+              <div class="status-line">
+                <span class="label">Sound</span>
+                <span>Use the matching audio player after selecting a car.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="selector-wrap">
+            <div class="selector-title">
+              <p class="eyebrow">SELECT YOUR MACHINE</p>
+              <div class="selector-line"></div>
+            </div>
+
+            <div class="car-selector" role="list">
+              <label class="car-card card-ae86" for="car-ae86">
+                <div class="card-top">
+                  <span class="card-index">01</span>
+                  <span class="card-type">TOUGE ICON</span>
+                </div>
+                <div class="car-header-row">
+                  <div>
+                    <h2>AE86 TRUENO</h2>
+                    <p class="car-model">Toyota Sprinter Trueno GT-APEX</p>
+                  </div>
+                  <div class="car-2d ae86-art" aria-hidden="true">
+                    <span class="roof"></span>
+                    <span class="window"></span>
+                    <span class="wheel left"></span>
+                    <span class="wheel right"></span>
+                    <span class="light left"></span>
+                    <span class="light right"></span>
+                  </div>
+                </div>
+                <p>Lightweight, sharp, high-rev soul. Agile, raw, iconic.</p>
+                <div class="stats">
+                  <div><span>AGILITY</span><i style="--fill:82%"></i></div>
+                  <div><span>SOUND</span><i style="--fill:71%"></i></div>
+                  <div><span>SPIRIT</span><i style="--fill:95%"></i></div>
+                </div>
+              </label>
+
+              <label class="car-card card-rx7" for="car-rx7">
+                <div class="card-top">
+                  <span class="card-index">02</span>
+                  <span class="card-type">ROTARY PHANTOM</span>
+                </div>
+                <div class="car-header-row">
+                  <div>
+                    <h2>RX-7 FD</h2>
+                    <p class="car-model">Mazda RX-7 FD3S Type R</p>
+                  </div>
+                  <div class="car-2d rx7-art" aria-hidden="true">
+                    <span class="roof"></span>
+                    <span class="window"></span>
+                    <span class="wheel left"></span>
+                    <span class="wheel right"></span>
+                    <span class="light left"></span>
+                    <span class="light right"></span>
+                  </div>
+                </div>
+                <p>Low, dangerous, elegant. A rotary scream under neon rain.</p>
+                <div class="stats">
+                  <div><span>AGILITY</span><i style="--fill:86%"></i></div>
+                  <div><span>SOUND</span><i style="--fill:90%"></i></div>
+                  <div><span>SPIRIT</span><i style="--fill:84%"></i></div>
+                </div>
+              </label>
+
+              <label class="car-card card-r34" for="car-r34">
+                <div class="card-top">
+                  <span class="card-index">03</span>
+                  <span class="card-type">TURBO TITAN</span>
+                </div>
+                <div class="car-header-row">
+                  <div>
+                    <h2>SKYLINE GT-R R34</h2>
+                    <p class="car-model">Nissan Skyline GT-R V-Spec II</p>
+                  </div>
+                  <div class="car-2d r34-art" aria-hidden="true">
+                    <span class="roof"></span>
+                    <span class="window"></span>
+                    <span class="wheel left"></span>
+                    <span class="wheel right"></span>
+                    <span class="light left"></span>
+                    <span class="light right"></span>
+                  </div>
+                </div>
+                <p>Heavy thunder, deep boost, brutal presence on the highway.</p>
+                <div class="stats">
+                  <div><span>AGILITY</span><i style="--fill:68%"></i></div>
+                  <div><span>SOUND</span><i style="--fill:85%"></i></div>
+                  <div><span>SPIRIT</span><i style="--fill:89%"></i></div>
+                </div>
+              </label>
+            </div>
+
+            <div class="car-details">
+              <div class="details-panel">
+                <p class="eyebrow">MACHINE PROFILE</p>
+                <div class="machine-copy only-ae86 block-only">
+                  <h3>TOYOTA AE86 TRUENO</h3>
+                  <p>High-rev rhythm for sleepless mountain passes.</p>
+                  <audio controls preload="none">
+                    <source src="assets/audio/ae86.mp3" type="audio/mpeg">
+                  </audio>
+                </div>
+                <div class="machine-copy only-rx7 block-only">
+                  <h3>MAZDA RX-7 FD3S</h3>
+                  <p>Rotary pressure under tunnel light and purple neon rain.</p>
+                  <audio controls preload="none">
+                    <source src="assets/audio/rx7.mp3" type="audio/mpeg">
+                  </audio>
+                </div>
+                <div class="machine-copy only-r34 block-only">
+                  <h3>NISSAN SKYLINE GT-R R34</h3>
+                  <p>Deep turbo thunder with brutal midnight highway presence.</p>
+                  <audio controls preload="none">
+                    <source src="assets/audio/r34.mp3" type="audio/mpeg">
+                  </audio>
+                </div>
+              </div>
+              <a class="start-btn" href="#section2">Start Run</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section2" class="panel ignition-panel">
+        <div class="section-intro">
+          <p class="eyebrow">STAGE 1 / IGNITION</p>
+          <h2>Mechanical Heart</h2>
+        </div>
+
+        <div class="ignition-layout">
+          <div class="tachometer tachometer-stage1">
+            <div class="tach-ring">
+              <div class="tach-core">
+                <div class="center-scale" aria-hidden="true">
+                  <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+                </div>
+
+                <label class="ignition-key when-gear-off" for="gear-n">
+                  <span class="key-stem"></span>
+                  <span class="key-head"></span>
+                  <span class="key-copy">TURN KEY</span>
+                </label>
+
+                <div class="gear-readout gear-readout-off when-gear-off">
+                  <strong>0000</strong>
+                  <span class="gear-letter off">OFF</span>
+                </div>
+                <div class="gear-readout when-gear-n">
+                  <strong>1500</strong>
+                  <span class="gear-letter">N</span>
+                </div>
+                <div class="gear-readout when-gear-1">
+                  <strong>3000</strong>
+                  <span class="gear-letter">1</span>
+                </div>
+                <div class="gear-readout when-gear-2">
+                  <strong>4500</strong>
+                  <span class="gear-letter">2</span>
+                </div>
+                <div class="gear-readout when-gear-3">
+                  <strong>6000</strong>
+                  <span class="gear-letter">3</span>
+                </div>
+                <div class="gear-readout when-gear-4">
+                  <strong>7500</strong>
+                  <span class="gear-letter">4</span>
+                </div>
+                <div class="gear-readout when-gear-5">
+                  <strong>8500</strong>
+                  <span class="gear-letter">5</span>
+                </div>
+                <div class="gear-readout when-gear-6 redline-live">
+                  <strong>9000</strong>
+                  <span class="gear-letter red">6</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="shift-controls">
+              <div class="shift-stack">
+                <label class="shift-btn when-gear-n" for="gear-off">Power Off</label>
+                <label class="shift-btn when-gear-1" for="gear-n">Down Shift</label>
+                <label class="shift-btn when-gear-2" for="gear-1">Down Shift</label>
+                <label class="shift-btn when-gear-3" for="gear-2">Down Shift</label>
+                <label class="shift-btn when-gear-4" for="gear-3">Down Shift</label>
+                <label class="shift-btn when-gear-5" for="gear-4">Down Shift</label>
+                <label class="shift-btn when-gear-6" for="gear-5">Down Shift</label>
+              </div>
+              <div class="shift-stack shift-up">
+                <label class="shift-btn hot when-gear-n" for="gear-1">Up Shift</label>
+                <label class="shift-btn hot when-gear-1" for="gear-2">Up Shift</label>
+                <label class="shift-btn hot when-gear-2" for="gear-3">Up Shift</label>
+                <label class="shift-btn hot when-gear-3" for="gear-4">Up Shift</label>
+                <label class="shift-btn hot when-gear-4" for="gear-5">Up Shift</label>
+                <label class="shift-btn hot when-gear-5" for="gear-6">Up Shift</label>
+                <span class="shift-btn lock when-gear-6">REDLINE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="poem-cluster">
+            <p class="impact-word">9,000 RPM</p>
+            <p class="poem-line when-gear-n">The engine wakes in neutral—low, tense, and breathing at 1500 RPM.</p>
+            <p class="poem-line when-gear-1">First gear hits. Pistons pound like a frantic heart through the chassis.</p>
+            <p class="poem-line when-gear-2">Second builds pressure. Valves snap open, sharp and wide.</p>
+            <p class="poem-line when-gear-3">Third lets the turbo whisper before the scream arrives.</p>
+            <p class="poem-line when-gear-4">Fourth stretches the road. Midnight air starts to rip past the glass.</p>
+            <p class="poem-line when-gear-5">Fifth climbs with fever. The machine is no longer quiet—it sings.</p>
+            <p class="poem-line when-gear-6">Sixth touches redline. The clock burns red at 9000 RPM.</p>
+
+            <div class="gear-state-box">
+              <div class="gear-state-row"><span class="label">Current State</span><span class="when-gear-off">Engine Off</span><span class="when-gear-n">Neutral</span><span class="when-gear-1">1st Gear</span><span class="when-gear-2">2nd Gear</span><span class="when-gear-3">3rd Gear</span><span class="when-gear-4">4th Gear</span><span class="when-gear-5">5th Gear</span><span class="when-gear-6">6th / Redline</span></div>
+              <div class="gear-state-row"><span class="label">Goal</span><span>Turn the key, shift up, and reach the red zone before the run begins.</span></div>
+            </div>
+
+            <div class="button-row">
+              <a class="ghost-link" href="#section1">Back to Garage</a>
+              <a class="start-btn" href="#section3">Enter the Run</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section3" class="panel drive-panel">
+        <div class="section-intro">
+          <p class="eyebrow">STAGE 2 / MIDNIGHT RUN</p>
+          <h2>Wind and Motion</h2>
+        </div>
+
+        <div class="drive-stage">
+          <div class="sky-glow"></div>
+          <div class="mountains"></div>
+          <div class="city-parallax city-back"></div>
+          <div class="city-parallax city-front"></div>
+          <div class="horizon-strip"></div>
+          <div class="road-perspective">
+            <div class="road-center-line"></div>
+            <div class="road-side left"></div>
+            <div class="road-side right"></div>
+            <div class="road-lane lane-one"></div>
+            <div class="road-lane lane-two"></div>
+          </div>
+          <div class="wind-layer"></div>
+          <div class="distance-sign sign-left">TOKYO</div>
+          <div class="distance-sign sign-right">AKINA</div>
+          <div class="tunnel-gate"></div>
+          <div class="rival-car"></div>
+          <div class="traffic-pack">
+            <span class="traffic-car t1"></span>
+            <span class="traffic-car t2"></span>
+            <span class="traffic-car t3"></span>
+          </div>
+
+          <div class="car-avatar">
+            <span class="car-light left"></span>
+            <span class="car-light right"></span>
+            <span class="car-window"></span>
+          </div>
+
+          <div class="scene-copy">
+            <p class="poem-slide">Each shift lands hard with a cracking snap.</p>
+            <p class="poem-slide">The wind tears past in a howling stream.</p>
+            <p class="poem-slide">Through neon rivers and midnight glare, the city bends and forgets its name.</p>
+          </div>
+                    <div class="challenge-status">
+              <span class="challenge-chip rival-only">Rival ahead</span>
+              <span class="challenge-chip traffic-only">Traffic pressure</span>
+              <span class="challenge-chip tunnel-only">Tunnel vision</span>
+            </div>
+          </div>
+
+        <div class="race-controls">
+          <div class="drive-help">
+            <p>Mouse Control Deck</p>
+            <div class="challenge-card">
+              <span class="challenge-step">1. Dodge the center rival with Left or Right</span>
+              <span class="challenge-step">2. Hit Center to line up with the checkpoint</span>
+              <span class="challenge-step">3. Hold the scene, then click Boost to vanish into the distance</span>
+            </div>
+            <div class="challenge-row">
+              <label class="challenge-btn" for="challenge-rival">Spawn Rival</label>
+              <label class="challenge-btn" for="challenge-traffic">Add Traffic</label>
+              <label class="challenge-btn" for="challenge-tunnel">Enter Tunnel</label>
+            </div>
+            <div class="key-grid">
+              <label class="key" for="lane-left">A / Left</label>
+              <label class="key" for="speed-boost">W / Boost</label>
+              <label class="key" for="speed-brake">S / Brake</label>
+              <label class="key" for="lane-right">D / Right</label>
+              <label class="key key-wide" for="lane-center">Center</label>
+              <label class="key key-wide" for="speed-cruise">Cruise</label>
+            </div>
+          </div>
+          <div class="drive-poem">
+            <div class="drive-line"><span class="label">Lane</span><span class="lane-center-only">Center / Gate Line</span><span class="lane-left-only">Left Dodge</span><span class="lane-right-only">Right Dodge</span></div>
+            <div class="drive-line"><span class="label">Challenge</span><span class="lane-center-only">You are lined up for the checkpoint.</span><span class="lane-left-only">You slip past the rival on the left.</span><span class="lane-right-only">You cut around the traffic on the right.</span></div>
+            <div class="drive-line"><span class="label">State</span><span class="speed-cruise-only">Cruise and read the road before the final burst.</span><span class="speed-boost-only">Boost engaged — the car rockets through the glowing gate and disappears.</span><span class="speed-brake-only">Brake tap — the nose dips and the challenge resets for another try.</span></div>
+          </div>
+        </div>
+
+        <div class="button-row section-nav">
+          <a class="ghost-link" href="#section2">Back</a>
+          <a class="start-btn" href="#section4">Push Further</a>
+        </div>
+      </section>
+
+      <section id="section4" class="panel redline-panel">
+        <div class="section-intro">
+          <p class="eyebrow">STAGE 3 / PEDAL TO REDLINE</p>
+          <h2>Throttle and Brake</h2>
+        </div>
+
+        <div class="redline-layout pedal-layout">
+          <div class="pedal-scene">
+            <div class="rpm-column">
+              <div class="rpm-meter">
+                <div class="rpm-fill"></div>
+              </div>
+              <div class="rpm-labels">
+                <span>2000</span>
+                <span>4500</span>
+                <span>7000</span>
+                <span>9000</span>
+              </div>
+            </div>
+
+            <div class="rpm-core">
+              <p class="eyebrow">RPM STATUS</p>
+              <div class="rpm-number idle-only">2000</div>
+              <div class="rpm-number redline-only">9000</div>
+              <p class="rpm-copy idle-only">Hold the throttle to climb from idle to the redline.</p>
+              <p class="rpm-copy redline-only">Redline reached. Brake pedal unlocked. Hit the brake to finish the run.</p>
+            </div>
+          </div>
+
+          <div class="redline-copy">
+            <p class="impact-word impact-red">NO FEAR / NO DOUBT</p>
+            <p class="poem-line">No orchestra could touch this sound. The exhaust cracks through the sleeping night.</p>
+            <p class="poem-line">The redline calls—and I answer now. The needle climbs in a fevered sweep.</p>
+            <p class="poem-line">There’s soul in every gear and tone. In that rush, the world falls thin.</p>
+
+            <div class="pedal-board">
+              <label class="pedal throttle idle-only" for="pedal-redline">
+                <span class="pedal-small">Hold</span>
+                <strong>Throttle</strong>
+              </label>
+              <label class="pedal brake locked idle-only" for="pedal-idle" aria-disabled="true">Brake Locked</label>
+              <a class="pedal brake redline-only" href="#section5">
+                <span class="pedal-small">Click</span>
+                <strong>Brake</strong>
+              </a>
+              <label class="pedal reset redline-only" for="pedal-idle">
+                <span class="pedal-small">Reset</span>
+                <strong>Drop RPM</strong>
+              </label>
+            </div>
+
+            <div class="redline-status-box">
+              <div class="gear-state-row"><span class="label">RPM Flow</span><span class="idle-only">2000 → build pressure</span><span class="redline-only">9000 → redline reached</span></div>
+              <div class="gear-state-row"><span class="label">Next Step</span><span class="idle-only">Hold throttle first.</span><span class="redline-only">Brake is now active. Click it to move on.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section5" class="panel outro-panel">
+        <div class="outro-backdrop"></div>
+        <div class="outro-content">
+          <p class="eyebrow">FINAL STAGE / ENGINE SILENCE</p>
+          <h2>Run Complete</h2>
+          <p class="poem-line outro-line">JDM is not just built—it lives in sweat, in smoke, in boost, in flame.</p>
+          <p class="poem-line outro-line">A symphony loud, untamed, and free—written in wind and velocity.</p>
+          <p class="poem-line outro-line">Not just a car, not just a dream, but a soul set loose in a redline scream.</p>
+          <p class="farewell">The engine falls silent. The feeling stays.</p>
+
+          <div class="final-fun">
+            <div class="park-scene">
+              <div class="garage-door left"></div>
+              <div class="garage-door right"></div>
+              <div class="moon-drift"></div>
+              <div class="park-car">
+                <span class="park-window"></span>
+                <span class="park-light left"></span>
+                <span class="park-light right"></span>
+              </div>
+              <div class="park-beam left"></div>
+              <div class="park-beam right"></div>
+              <div class="echo-ring ring-a"></div>
+              <div class="echo-ring ring-b"></div>
+              <div class="final-stars-wrap">
+                <span class="final-star s1">ありがとう</span>
+                <span class="final-star s2">SEE YOU</span>
+                <span class="final-star s3">NEXT RUN</span>
+                <span class="final-star s4">9000 RPM</span>
+              </div>
+            </div>
+
+            <div class="final-controls">
+              <label class="ghost-link" for="final-lights">Flash Lights</label>
+              <label class="ghost-link" for="final-stars">Release Stars</label>
+              <label class="ghost-link" for="final-seal">Stamp the Night</label>
+            </div>
+          </div>
+
+          <div class="final-seal-mark">RUN COMPLETE / 赤い線</div>
+          <p class="special-hint">Wake the headlights, release the stars, and watch the garage answer back with a final echo.</p>
+
+          <div class="selected-machine">
+            <span class="label">Finished with:</span>
+            <span class="only-ae86">AE86 TRUENO</span>
+            <span class="only-rx7">RX-7 FD</span>
+            <span class="only-r34">SKYLINE GT-R R34</span>
+          </div>
+
+          <div class="outro-actions">
+            <a class="start-btn secondary" href="index.html">Run Again</a>
+            <a class="ghost-link" href="#section1">Back to Menu</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
